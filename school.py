@@ -49,14 +49,36 @@ def enter_students() -> list[Student]:
     return students
 
 
+def demo_mode() -> list[Student]:
+    """Return a preset list of students for quick testing."""
+    return [
+        Student("Alice", 92.0),
+        Student("Bob", 78.5),
+        Student("Charlie", 65.0),
+        Student("Diana", 88.0),
+        Student("Eve", 54.5),
+        Student("Frank", 71.0),
+        Student("Grace", 95.0),
+        Student("Hank", 42.0),
+    ]
+
+
 def display_report(students: list[Student]) -> None:
     for s in students:
         print(s)
 
 
+def find_max_score(students: list[Student]) -> Student | None:
+    if not students:
+        return None
+    return max(students, key=lambda s: s.score)
+
+
 def main() -> None:
-    students = enter_students()
+    # students = enter_students()
+    students = demo_mode()
     display_report(students)
+    print(f"The max score belong to : {find_max_score(students)}")
 
 
 if __name__ == "__main__":
