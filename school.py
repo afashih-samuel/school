@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from re import S
 
 
 # ---------------------------------------------------------------------------
@@ -11,7 +10,7 @@ class Student:
     score: float
 
     def __str__(self) -> str:
-        return f"{self.name:<20} {self.score:>6.1}"
+        return f"{self.name:<20} {self.score:>6.1f}"
 
 
 # 1. Enter students
@@ -27,7 +26,7 @@ def enter_students() -> list[Student]:
     print("Type 'done' as the name when finished.\n")
 
     while True:
-        name = input("Student nane (or 'done')").strip()
+        name = input("Student name (or 'done') : ").strip()
         if name.lower() == "done":
             break
         if not name:
@@ -48,3 +47,17 @@ def enter_students() -> list[Student]:
         print(f"  Added: {name} -- {score}\n")
 
     return students
+
+
+def display_report(students: list[Student]) -> None:
+    for s in students:
+        print(s)
+
+
+def main() -> None:
+    students = enter_students()
+    display_report(students)
+
+
+if __name__ == "__main__":
+    main()
